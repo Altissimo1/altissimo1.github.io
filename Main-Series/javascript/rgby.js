@@ -37,7 +37,7 @@
         formatLevels,
         byName, loadScript, inferLocationId, bucketRowsByName,
         Select,
-        SPRITE_URL_CACHE, normalizedName, spriteCandidates, spriteBaseDirs,
+        SPRITE_URL_CACHE, normalizedName, spriteCandidates, spriteBaseDirs, filterSpriteUrls,
     } = window.PokemonCore;
 
     // =========================================================
@@ -296,7 +296,7 @@
     function rgbySpriteCandidates(name, mount) {
         const override = SPRITE_NAME_OVERRIDES[name];
         if (!override) return spriteCandidates(name, mount);
-        return spriteBaseDirs(mount).map(base => base + override + '.png');
+        return filterSpriteUrls(spriteBaseDirs(mount).map(base => base + override + '.png'), name);
     }
 
     function Sprite(props) {
