@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Dream World Berries</title>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+      <script src="../../colors.js"></script>
+      <link rel="stylesheet" id="common" href="../../common.css">
+      <link rel="stylesheet" id="style">
+   </head>
+   <body>
+      <div class="flex-row" style="align-items:center;margin-top:2ex;">
+         <h4 style="margin:0px;"><a href="../../index.html">Home</a> | <a href="https://github.com/Altissimo1/altissimo1.github.io">GitHub Source</a> | <a href="../../Maintenance/contact.html">Contact Me</a> | <a href="../../Maintenance/support.html">Support the Site</a> |</h4>
+         <input type="checkbox" id="dark-mode" name="dark-mode" value="Dark Mode"> <label for="dark-mode"> Dark mode <em>(uses cookies)</em></label>
+      </div>
+      <h4><a href="../index.html">Main Series Home</a> | <a href="index.html">Black and White Home</a> | <a href="../B2W2/index.html">Black 2 and White 2 Home</a> | <a href="dream-world.html">Dream World Home</a></h4>
+      <h2>Dream World Berries</h2>
+      <p>This page contains the growth times of all Berries when they are planted in the Dream World garden, and where to find them. The growth times are the same for Black, White, Black 2, and White 2. Berries cannot be planted anywhere else in these games.</p>
+      <p>Although the official Dream World closed on 14 Jan 2014, the fan-run <a href="https://pkmnclassic-gl.net/">Dream World Reawakened</a> project is live and allows players to interact with a recreation of the Dream World. The information on this page is from the Reawakened project data and therefore may not perfectly represent how the official Dream World worked when it was active.</p>
+      <h3><u>Growth and Watering</u></h3>
+      <p>The rules below are from the Dream World Reawakened repo; specifically, the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/utils/managers.py">utils/managers.py file</a>.</p>
+      <ul>
+         <li><strong>Growth</strong>: Berries take 50% longer to grow in the Dream World than in Diamond, Pearl, Platinum, HeartGold, and SoulSilver. A Berry goes through four stages of equal length (planted, sprouting, growing, and blooming) before it can be harvested. It does not disappear or replant itself if it is not harvested.</li>
+         <li><strong>Watering</strong>: Planting or watering a Berry sets the soil's moisture to 100. The moisture goes down by the listed amount every 3 hours until it reaches 0. Watering does not make a Berry grow faster.</li>
+         <li><strong>Harvest</strong>: A Berry gives its maximum harvest if the soil never dries out. Each full hour that the soil is dry before the Berry is ready lowers the harvest by one-fifth of the maximum, to a minimum of 2. The harvest does not go down after the Berry is ready.</li>
+      </ul>
+      <h3><u>Garden Size</u></h3>
+      <p>Each row of the garden has space for three Berries. The garden starts with two rows, and Diglett adds another each time the player reaches one of the Dream Point totals below. These totals are also from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/utils/managers.py">utils/managers.py file</a>.</p>
+      <table>
+         <caption>Dream World Garden Rows</caption>
+         <thead>
+            <tr class="light-true">
+               <th>Rows</th>
+               <th>Berries</th>
+               <th>Points Required</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr class="light-false">
+               <td>2</td>
+               <td>6</td>
+               <td>0</td>
+            </tr>
+            <tr class="light-true">
+               <td>3</td>
+               <td>9</td>
+               <td>900</td>
+            </tr>
+            <tr class="light-false">
+               <td>4</td>
+               <td>12</td>
+               <td>2,100</td>
+            </tr>
+            <tr class="light-true">
+               <td>5</td>
+               <td>15</td>
+               <td>3,500</td>
+            </tr>
+            <tr class="light-false">
+               <td>6</td>
+               <td>18</td>
+               <td>10,000</td>
+            </tr>
+            <tr class="light-true">
+               <td>7</td>
+               <td>21</td>
+               <td>20,000</td>
+            </tr>
+            <tr class="light-false">
+               <td>8</td>
+               <td>24</td>
+               <td>30,000</td>
+            </tr>
+            <tr class="light-true">
+               <td>9</td>
+               <td>27</td>
+               <td>50,000</td>
+            </tr>
+            <tr class="light-false">
+               <td>10</td>
+               <td>30</td>
+               <td>100,000</td>
+            </tr>
+         </tbody>
+      </table>
+      <h3><u>Berries</u></h3>
+      <p>The growth times, harvests, and moisture lost are from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/json_data/berries.json">json_data/berries.json file</a>, and the areas are from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/json_data/dream_islands.json">json_data/dream_islands.json file</a>. Each area's page has the odds of finding its Berries.</p>
+      <ul>
+         <li><strong>Waterings Needed</strong>: The fewest times a Berry needs to be watered after planting to get its maximum harvest, if it is watered each time the soil dries out. This is calculated from the growth time and the time until the soil is dry.</li>
+         <li><strong>Found In</strong>: The areas of the Island of Dreams where the Berry can be found. On the player's first visit to the Dream World, Fennel gives them five of one of the type-resisting Berries, which are not found on the Island of Dreams. Berries marked N/A are not found on the Island of Dreams or given by Fennel. Any Berry can also be obtained from another player's Share Shelf.</li>
+      </ul>
+      <table>
+         <caption>Dream World Berries</caption>
+         <thead>
+            <tr class="light-true">
+               <th>Berry</th>
+               <th>Growth Time</th>
+               <th>Time per Stage</th>
+               <th>Maximum Harvest</th>
+               <th>Moisture Lost (every 3 hours)</th>
+               <th>Time Until Dry</th>
+               <th>Waterings Needed</th>
+               <th>Found In</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr class="light-false">
+               <td>Cheri Berry</td>
+               <td>18 hours</td>
+               <td>4.5 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-pleasant-forest.html">Pleasant Forest</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Chesto Berry</td>
+               <td>18 hours</td>
+               <td>4.5 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-sparkling-sea.html">Sparkling Sea</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Pecha Berry</td>
+               <td>18 hours</td>
+               <td>4.5 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-pleasant-forest.html">Pleasant Forest</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Rawst Berry</td>
+               <td>18 hours</td>
+               <td>4.5 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-sparkling-sea.html">Sparkling Sea</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Aspear Berry</td>
+               <td>18 hours</td>
+               <td>4.5 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Leppa Berry</td>
+               <td>24 hours (1 day)</td>
+               <td>6 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-icy-cave.html">Icy Cave</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Oran Berry</td>
+               <td>24 hours (1 day)</td>
+               <td>6 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-pleasant-forest.html">Pleasant Forest</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Persim Berry</td>
+               <td>24 hours (1 day)</td>
+               <td>6 hours</td>
+               <td>5</td>
+               <td>15</td>
+               <td>21 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Lum Berry</td>
+               <td>72 hours (3 days)</td>
+               <td>18 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-spooky-manor.html">Spooky Manor</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Sitrus Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-pleasant-forest.html">Pleasant Forest</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Figy Berry</td>
+               <td>30 hours</td>
+               <td>7.5 hours</td>
+               <td>5</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-pleasant-forest.html">Pleasant Forest</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Wiki Berry</td>
+               <td>30 hours</td>
+               <td>7.5 hours</td>
+               <td>5</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-sparkling-sea.html">Sparkling Sea</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Mago Berry</td>
+               <td>30 hours</td>
+               <td>7.5 hours</td>
+               <td>5</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-sparkling-sea.html">Sparkling Sea</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Aguav Berry</td>
+               <td>30 hours</td>
+               <td>7.5 hours</td>
+               <td>5</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Iapapa Berry</td>
+               <td>30 hours</td>
+               <td>7.5 hours</td>
+               <td>5</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>0</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Razz Berry</td>
+               <td>12 hours</td>
+               <td>3 hours</td>
+               <td>10</td>
+               <td>35</td>
+               <td>9 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-spooky-manor.html">Spooky Manor</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Bluk Berry</td>
+               <td>12 hours</td>
+               <td>3 hours</td>
+               <td>10</td>
+               <td>35</td>
+               <td>9 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-spooky-manor.html">Spooky Manor</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Nanab Berry</td>
+               <td>12 hours</td>
+               <td>3 hours</td>
+               <td>10</td>
+               <td>35</td>
+               <td>9 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-spooky-manor.html">Spooky Manor</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Wepear Berry</td>
+               <td>12 hours</td>
+               <td>3 hours</td>
+               <td>10</td>
+               <td>35</td>
+               <td>9 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-rugged-mountain.html">Rugged Mountain</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Pinap Berry</td>
+               <td>12 hours</td>
+               <td>3 hours</td>
+               <td>10</td>
+               <td>35</td>
+               <td>9 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-rugged-mountain.html">Rugged Mountain</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Pomeg Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Kelpsy Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Qualot Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Hondew Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Grepa Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Tamato Berry</td>
+               <td>48 hours (2 days)</td>
+               <td>12 hours</td>
+               <td>5</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-windswept-sky.html">Windswept Sky</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Cornn Berry</td>
+               <td>36 hours</td>
+               <td>9 hours</td>
+               <td>10</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-rugged-mountain.html">Rugged Mountain</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Magost Berry</td>
+               <td>36 hours</td>
+               <td>9 hours</td>
+               <td>10</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-rugged-mountain.html">Rugged Mountain</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Rabuta Berry</td>
+               <td>36 hours</td>
+               <td>9 hours</td>
+               <td>10</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-dream-park.html">Dream Park</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Nomel Berry</td>
+               <td>36 hours</td>
+               <td>9 hours</td>
+               <td>10</td>
+               <td>10</td>
+               <td>30 hours</td>
+               <td>1</td>
+               <td><a href="dream-world-dream-park.html">Dream Park</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Spelon Berry</td>
+               <td>90 hours (3.75 days)</td>
+               <td>22.5 hours</td>
+               <td>15</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>2</td>
+               <td><a href="dream-world-dream-park.html">Dream Park</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Pamtre Berry</td>
+               <td>90 hours (3.75 days)</td>
+               <td>22.5 hours</td>
+               <td>15</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>2</td>
+               <td><a href="dream-world-dream-park.html">Dream Park</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Watmel Berry</td>
+               <td>90 hours (3.75 days)</td>
+               <td>22.5 hours</td>
+               <td>15</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>2</td>
+               <td><a href="dream-world-icy-cave.html">Icy Cave</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Durin Berry</td>
+               <td>90 hours (3.75 days)</td>
+               <td>22.5 hours</td>
+               <td>15</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>2</td>
+               <td><a href="dream-world-icy-cave.html">Icy Cave</a></td>
+            </tr>
+            <tr class="light-false">
+               <td>Belue Berry</td>
+               <td>90 hours (3.75 days)</td>
+               <td>22.5 hours</td>
+               <td>15</td>
+               <td>8</td>
+               <td>39 hours</td>
+               <td>2</td>
+               <td><a href="dream-world-icy-cave.html">Icy Cave</a></td>
+            </tr>
+            <tr class="light-true">
+               <td>Occa Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Passho Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Wacan Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Rindo Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Yache Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Chople Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Kebia Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Shuca Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Coba Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Payapa Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Tanga Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Charti Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Kasib Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Haban Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Colbur Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Babiri Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-true">
+               <td>Chilan Berry</td>
+               <td>108 hours (4.5 days)</td>
+               <td>27 hours</td>
+               <td>5</td>
+               <td>6</td>
+               <td>51 hours</td>
+               <td>2</td>
+               <td>Gift from Fennel</td>
+            </tr>
+            <tr class="light-false">
+               <td>Liechi Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Ganlon Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-false">
+               <td>Salac Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Petaya Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-false">
+               <td>Apicot Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Lansat Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-false">
+               <td>Starf Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>4</td>
+               <td>75 hours</td>
+               <td>1</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Enigma Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>3</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-false">
+               <td>Micle Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>3</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Custap Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>3</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-false">
+               <td>Jaboca Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>3</td>
+               <td>N/A</td>
+            </tr>
+            <tr class="light-true">
+               <td>Rowap Berry</td>
+               <td>144 hours (6 days)</td>
+               <td>36 hours</td>
+               <td>5</td>
+               <td>7</td>
+               <td>45 hours</td>
+               <td>3</td>
+               <td>N/A</td>
+            </tr>
+         </tbody>
+      </table>
+   </body>
+</html>

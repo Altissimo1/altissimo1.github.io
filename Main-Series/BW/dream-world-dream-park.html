@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Dream Park (Dream World)</title>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+      <script src="../../colors.js"></script>
+      <script src="../javascript/buttons.js"></script>
+      <link rel="stylesheet" id="common" href="../../common.css">
+      <link rel="stylesheet" id="style">
+   </head>
+   <body>
+      <div class="flex-row" style="align-items:center;margin-top:2ex;">
+         <h4 style="margin:0px;"><a href="../../index.html">Home</a> | <a href="https://github.com/Altissimo1/altissimo1.github.io">GitHub Source</a> | <a href="../../Maintenance/contact.html">Contact Me</a> | <a href="../../Maintenance/support.html">Support the Site</a> |</h4>
+         <input type="checkbox" id="dark-mode" name="dark-mode" value="Dark Mode"> <label for="dark-mode"> Dark mode <em>(uses cookies)</em></label>
+      </div>
+      <h4><a href="../index.html">Main Series Home</a> | <a href="index.html">Black and White Home</a> | <a href="../B2W2/index.html">Black 2 and White 2 Home</a> | <a href="dream-world.html">Dream World Home</a></h4>
+      <h4>Dream World Areas: <a class="location-link" href="dream-world-pleasant-forest.html">Pleasant Forest</a> | <a class="location-link" href="dream-world-sparkling-sea.html">Sparkling Sea</a> | <a class="location-link" href="dream-world-windswept-sky.html">Windswept Sky</a> | <a class="location-link" href="dream-world-rugged-mountain.html">Rugged Mountain</a> | <a class="location-link" href="dream-world-spooky-manor.html">Spooky Manor</a> | <a class="location-link" href="dream-world-icy-cave.html">Icy Cave</a> | Dream Park</h4>
+      <div id="topButtons" class="flex-buttons">
+         <input id="bw" type="radio" onclick="topButton.call(this)" name="games" value="BW" checked="checked">
+         <label for="bw" class="right">BW</label>
+         <input id="b2w2" type="radio" onclick="topButton.call(this)" name="games" value="B2W2">
+         <label for="b2w2" class="right">B2W2</label>
+      </div>
+      <h2>Dream Park (Dream World)</h2>
+      <p class="permanent">Dream Park is one of the seven areas on the Island of Dreams in the Dream World. Although the official Dream World closed on 14 Jan 2014, the fan-run <a href="https://pkmnclassic-gl.net/">Dream World Reawakened</a> project is live and allows players to interact with a recreation of the Dream World. The odds, possible items, and Pokémon on this page are from the Reawakened project data and therefore may not perfectly represent what was available on the official Dream World when it was active.</p>
+      <p class="permanent">Use the radio buttons above to switch between the Black and White (BW) and Black 2 and White 2 (B2W2) version of the area.</p>
+      <div class="game-container bw">
+         <h3><u>Unlocking Dream Park</u></h3>
+         <p class="bw only">In Black and White, Dream Park is available by default. The area was added to the Dream World on 20 Nov 2012.</p>
+         <h3><u>Odds of Visiting</u></h3>
+         <p class="bw only">When visiting the Island of Dreams, the area that is chosen is selected at random from the ones the player has unlocked, and the odds of each area being selected depend on the type(s) of the Pokémon that is tucked in. The best type for Dream Park is <strong>Normal</strong>. For a Pokémon with two types, the odds are the average of its types' odds once every area is unlocked. The table below gives the approximate odds of visiting the Dream Park, with the favored type <strong>bolded</strong>, based on the player's tucked-in Pokémon and progress in unlocking all areas. <strong>Note that these odds are estimates based on information from the Dream World Reawakened repo; specifically, the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/api/pdw_dreamland.py">api/pdw_dreamland.py file</a>.</strong></p>
+         <table>
+            <caption>Odds of Visiting Dream Park by Tucked-In Type</caption>
+            <thead>
+               <tr class="light-true">
+                  <th>Type</th>
+                  <th>Starting Areas Only</th>
+                  <th>2,500+ Points and 4+ Badges</th>
+                  <th>5,000+ Points and 8 Badges (All Areas)</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td class="type-false normal">Normal</td>
+                  <td><strong>60.0%</strong></td>
+                  <td><strong>54.5%</strong></td>
+                  <td><strong>50.0%</strong></td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true fighting">Fighting</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false flying">Flying</td>
+                  <td>20.0%</td>
+                  <td>5.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true poison">Poison</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false ground">Ground</td>
+                  <td>6.8%</td>
+                  <td>6.4%</td>
+                  <td>6.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true rock">Rock</td>
+                  <td>6.8%</td>
+                  <td>6.4%</td>
+                  <td>6.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false bug">Bug</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true ghost">Ghost</td>
+                  <td>5.6%</td>
+                  <td>5.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false steel">Steel</td>
+                  <td>5.6%</td>
+                  <td>5.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true fire">Fire</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false water">Water</td>
+                  <td>20.0%</td>
+                  <td>16.7%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true grass">Grass</td>
+                  <td>5.6%</td>
+                  <td>5.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false electric">Electric</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true psychic">Psychic</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false ice">Ice</td>
+                  <td>5.6%</td>
+                  <td>5.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true dragon">Dragon</td>
+                  <td>20.0%</td>
+                  <td>16.7%</td>
+                  <td>14.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false dark">Dark</td>
+                  <td>10.0%</td>
+                  <td>9.1%</td>
+                  <td>8.3%</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Spots</u></h3>
+         <p class="bw only">Every visit has up to 17 spots that can contain Pokémon or items, chosen at random from the ones that the player has enough Dream Points for. Each spot has either one Pokémon or one item. New spots are unlocked at three levels: 1) when the area is unlocked; 2) at 7,500 points; and 3) at 10,000 points. Once more than 17 are unlocked, not all of them can appear in the same visit.</p>
+         <table>
+            <caption>Spots in Dream Park</caption>
+            <thead>
+               <tr class="light-true">
+                  <th>Dream Points</th>
+                  <th>Pokémon Spots</th>
+                  <th>Item Spots</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td>0+</td>
+                  <td>8</td>
+                  <td>6</td>
+               </tr>
+               <tr class="light-true">
+                  <td>7,500+</td>
+                  <td>11</td>
+                  <td>8</td>
+               </tr>
+               <tr class="light-false">
+                  <td>10,000+</td>
+                  <td>14</td>
+                  <td>9</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Items</u></h3>
+         <p class="bw only">The odds below are the chance that an item appears in at least one spot during a visit. They are calculated from the number of spots that are unlocked, the 17 spots chosen for each visit (from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/api/pdw_dreamland.py">api/pdw_dreamland.py file</a>), and how common the item is in each of its spots (from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/json_data/dream_islands.json">json_data/dream_islands.json file</a>). <strong>Note that these odds are estimates: how common each item is comes from data recorded while the official Dream World was open, not from official rates.</strong></p>
+         <table>
+            <caption>Dream Park Items</caption>
+            <thead>
+               <tr class="light-true">
+                  <th rowspan="2">Item</th>
+                  <th rowspan="2">Points Required</th>
+                  <th colspan="3">Odds of Appearing in a Visit</th>
+               </tr>
+               <tr class="light-true">
+                  <th>0+ Points</th>
+                  <th>7,500+ Points</th>
+                  <th>10,000+ Points</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td>Nomel Berry</td>
+                  <td>0</td>
+                  <td>68.1%</td>
+                  <td>72.2%</td>
+                  <td>68.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Spelon Berry</td>
+                  <td>0</td>
+                  <td>66.0%</td>
+                  <td>70.9%</td>
+                  <td>68.1%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Rabuta Berry</td>
+                  <td>0</td>
+                  <td>69.2%</td>
+                  <td>71.9%</td>
+                  <td>66.8%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Pamtre Berry</td>
+                  <td>0</td>
+                  <td>66.2%</td>
+                  <td>70.7%</td>
+                  <td>65.5%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Pass Orb</td>
+                  <td>0</td>
+                  <td>37.0%</td>
+                  <td>65.1%</td>
+                  <td>65.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Pretty Wing</td>
+                  <td>0</td>
+                  <td>38.2%</td>
+                  <td>34.9%</td>
+                  <td>29.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Swift Wing</td>
+                  <td>0</td>
+                  <td>24.6%</td>
+                  <td>22.1%</td>
+                  <td>18.2%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Genius Wing</td>
+                  <td>0</td>
+                  <td>21.6%</td>
+                  <td>19.3%</td>
+                  <td>16.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Muscle Wing</td>
+                  <td>0</td>
+                  <td>21.6%</td>
+                  <td>19.3%</td>
+                  <td>16.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Repel</td>
+                  <td>0</td>
+                  <td>20.7%</td>
+                  <td>18.7%</td>
+                  <td>15.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Health Wing</td>
+                  <td>0</td>
+                  <td>19.2%</td>
+                  <td>17.1%</td>
+                  <td>14.2%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Resist Wing</td>
+                  <td>0</td>
+                  <td>18.9%</td>
+                  <td>17.0%</td>
+                  <td>14.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Clever Wing</td>
+                  <td>0</td>
+                  <td>18.9%</td>
+                  <td>16.9%</td>
+                  <td>14.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Super Repel</td>
+                  <td>0</td>
+                  <td>18.2%</td>
+                  <td>16.4%</td>
+                  <td>13.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Max Repel</td>
+                  <td>0</td>
+                  <td>8.4%</td>
+                  <td>7.6%</td>
+                  <td>6.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Rare Candy</td>
+                  <td>7,500</td>
+                  <td>0%</td>
+                  <td>9.4%</td>
+                  <td>7.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Honey</td>
+                  <td>7,500</td>
+                  <td>0%</td>
+                  <td>8.5%</td>
+                  <td>7.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Air Balloon</td>
+                  <td>7,500</td>
+                  <td>0%</td>
+                  <td>4.0%</td>
+                  <td>3.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Shed Shell</td>
+                  <td>7,500</td>
+                  <td>0%</td>
+                  <td>3.2%</td>
+                  <td>2.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Lucky Punch</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>4.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Lucky Egg</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>3.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Leftovers</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>3.1%</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Pokémon</u></h3>
+         <p class="bw only">The odds of each Pokémon appearing are calculated in the same way as the items above, and are also estimates. <strong>The gender odds are separate estimates</strong>, based on how many of each gender were recorded in the same captures, and are rounded to the nearest 5%. For how each Pokémon's special move is chosen, see the <a href="dream-world-pokemon.html#special-moves">Dream World Pokémon</a> page.</p>
+         <table>
+            <caption>Dream Park Pokémon</caption>
+            <thead>
+               <tr class="light-true">
+                  <th colspan="2" rowspan="2">Pokémon</th>
+                  <th rowspan="2">Ability</th>
+                  <th rowspan="2">Level</th>
+                  <th rowspan="2">Gender Odds</th>
+                  <th rowspan="2">Points Required</th>
+                  <th rowspan="2">Associated Minigame</th>
+                  <th colspan="6" rowspan="2">Special Moves</th>
+                  <th colspan="3">Odds of Appearing in a Visit</th>
+               </tr>
+               <tr class="light-true">
+                  <th>0+ Points</th>
+                  <th>7,500+ Points</th>
+                  <th>10,000+ Points</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/beedrill.png" alt="Beedrill"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Beedrill</td>
+                  <td class="light-false" rowspan="2">Sniper</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-false normal" colspan="2">Fury Attack</td>
+                  <td class="type-false flying" colspan="2">Air Cutter</td>
+                  <td class="type-false bug" colspan="2">Fury Cutter</td>
+                  <td class="light-false" rowspan="2">38.9%</td>
+                  <td class="light-false" rowspan="2">34.8%</td>
+                  <td class="light-false" rowspan="2">28.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/flying.png" alt="Flying"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/ekans.png" alt="Ekans"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Ekans</td>
+                  <td class="light-true" rowspan="2">Unnerve</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">7,500</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true poison" colspan="2">Poison Sting</td>
+                  <td class="type-true dark" colspan="2">Beat Up</td>
+                  <td class="type-true dark" colspan="2">Dark Pulse</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">46.9%</td>
+                  <td class="light-true" rowspan="2">38.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/paras.png" alt="Paras"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Paras</td>
+                  <td class="light-false" rowspan="2">Damp</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false grass status-move" colspan="2">Stun Spore</td>
+                  <td class="type-false poison" colspan="2">Cross Poison</td>
+                  <td class="type-false grass status-move" colspan="2">Synthesis</td>
+                  <td class="light-false" rowspan="2">45.8%</td>
+                  <td class="light-false" rowspan="2">41.0%</td>
+                  <td class="light-false" rowspan="2">33.9%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/venonat.png" alt="Venonat"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Venonat</td>
+                  <td class="light-true" rowspan="2">Run Away</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true normal status-move" colspan="2">Disable</td>
+                  <td class="type-true normal status-move" colspan="2">Baton Pass</td>
+                  <td class="type-true psychic status-move" colspan="2">Skill Swap</td>
+                  <td class="light-true" rowspan="2">52.4%</td>
+                  <td class="light-true" rowspan="2">46.9%</td>
+                  <td class="light-true" rowspan="2">38.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/grimer.png" alt="Grimer"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Grimer</td>
+                  <td class="light-false" rowspan="2">Poison Touch</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-false poison status-move" colspan="2">Poison Gas</td>
+                  <td class="type-false ice status-move" colspan="2">Haze</td>
+                  <td class="type-false ghost" colspan="2">Shadow Sneak</td>
+                  <td class="light-false" rowspan="2">45.1%</td>
+                  <td class="light-false" rowspan="2">40.3%</td>
+                  <td class="light-false" rowspan="2">33.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/ice.png" alt="Ice"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/ghost.png" alt="Ghost"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/chansey.png" alt="Chansey"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Chansey</td>
+                  <td class="light-true" rowspan="2">Healer</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">100%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true normal status-move" colspan="2">Growl</td>
+                  <td class="type-true fighting" colspan="2">Counter</td>
+                  <td class="type-true normal status-move" colspan="2">Helping Hand</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">10.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/pinsir.png" alt="Pinsir"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Pinsir</td>
+                  <td class="light-false" rowspan="2">Moxie</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false normal" colspan="2">ViceGrip</td>
+                  <td class="type-false fighting" colspan="2">Close Combat</td>
+                  <td class="type-false normal status-move" colspan="2">Me First</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">35.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/eevee-f.png" alt="Eevee"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Eevee</td>
+                  <td class="light-true" rowspan="2">Anticipation</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true ground status-move" colspan="2">Sand-Attack</td>
+                  <td class="type-true normal status-move" colspan="2">Charm</td>
+                  <td class="type-true normal" colspan="2">Swift</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">38.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/ground.png" alt="Ground"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/snorlax.png" alt="Snorlax"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Snorlax</td>
+                  <td class="light-false" rowspan="2">Gluttony</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Sky Race</td>
+                  <td class="type-false psychic status-move" colspan="2">Amnesia</td>
+                  <td class="type-false fire" colspan="2">Fire Punch</td>
+                  <td class="type-false normal status-move" colspan="2">Recycle</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">34.2%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fire.png" alt="Fire"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/togepi.png" alt="Togepi"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Togepi</td>
+                  <td class="light-true" rowspan="2">Super Luck</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">7,500</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true normal status-move" colspan="2">Metronome</td>
+                  <td class="type-true normal status-move" colspan="2">Lucky Chant</td>
+                  <td class="type-true normal" colspan="2">Uproar</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">42.6%</td>
+                  <td class="light-true" rowspan="2">35.2%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/aipom-f.png" alt="Aipom"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Aipom</td>
+                  <td class="light-false" rowspan="2">Skill Link</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">7,500</td>
+                  <td class="light-false" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-false normal" colspan="2">Scratch</td>
+                  <td class="type-false normal" colspan="2">Fake Out</td>
+                  <td class="type-false fire" colspan="2">Fire Punch</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">44.6%</td>
+                  <td class="light-false" rowspan="2">36.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fire.png" alt="Fire"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/pineco.png" alt="Pineco"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Pineco</td>
+                  <td class="light-true" rowspan="2">Overcoat</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Sky Race</td>
+                  <td class="type-true normal" colspan="2">Selfdestruct</td>
+                  <td class="type-true poison status-move" colspan="2">Toxic Spikes</td>
+                  <td class="type-true psychic status-move" colspan="2">Gravity</td>
+                  <td class="light-true" rowspan="2">48.2%</td>
+                  <td class="light-true" rowspan="2">43.1%</td>
+                  <td class="light-true" rowspan="2">35.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/heracross-f.png" alt="Heracross"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Heracross</td>
+                  <td class="light-false" rowspan="2">Moxie</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Sky Race</td>
+                  <td class="type-false normal" colspan="2">Horn Attack</td>
+                  <td class="type-false normal" colspan="2">Flail</td>
+                  <td class="type-false fighting" colspan="2">Focus Punch</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">39.7%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/wurmple.png" alt="Wurmple"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Wurmple</td>
+                  <td class="light-true" rowspan="2">Run Away</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-true poison" colspan="2">Poison Sting</td>
+                  <td class="type-true bug" colspan="2">Bug Bite</td>
+                  <td class="type-true normal" colspan="2">Snore</td>
+                  <td class="light-true" rowspan="2">52.7%</td>
+                  <td class="light-true" rowspan="2">47.2%</td>
+                  <td class="light-true" rowspan="2">39.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/seedot.png" alt="Seedot"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Seedot</td>
+                  <td class="light-false" rowspan="2">Pickpocket</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false normal status-move" colspan="2">Growth</td>
+                  <td class="type-false grass" colspan="2">Bullet Seed</td>
+                  <td class="type-false dark" colspan="2">Foul Play</td>
+                  <td class="light-false" rowspan="2">47.6%</td>
+                  <td class="light-false" rowspan="2">42.6%</td>
+                  <td class="light-false" rowspan="2">35.2%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/shroomish.png" alt="Shroomish"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Shroomish</td>
+                  <td class="light-true" rowspan="2">Quick Feet</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">7,500</td>
+                  <td class="light-true" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-true grass status-move" colspan="2">Stun Spore</td>
+                  <td class="type-true grass" colspan="2">Bullet Seed</td>
+                  <td class="type-true fighting" colspan="2">Focus Punch</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">44.9%</td>
+                  <td class="light-true" rowspan="2">37.1%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/slakoth.png" alt="Slakoth"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Slakoth</td>
+                  <td class="light-false" rowspan="2">Truant</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Pokémon Seek (♂)<br>Wailord's Water Spout (♀)</td>
+                  <td class="type-false normal status-move" colspan="2">Yawn</td>
+                  <td class="type-false dark" colspan="2">Night Slash</td>
+                  <td class="type-false dark" colspan="2">Sucker Punch</td>
+                  <td class="light-false" rowspan="2">30.3%</td>
+                  <td class="light-false" rowspan="2">27.3%</td>
+                  <td class="light-false" rowspan="2">22.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/nincada.png" alt="Nincada"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Nincada</td>
+                  <td class="light-true" rowspan="2">Run Away</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Sky Race</td>
+                  <td class="type-true bug" colspan="2">Leech Life</td>
+                  <td class="type-true normal status-move" colspan="2">Endure</td>
+                  <td class="type-true dark" colspan="2">Night Slash</td>
+                  <td class="light-true" rowspan="2">51.8%</td>
+                  <td class="light-true" rowspan="2">46.4%</td>
+                  <td class="light-true" rowspan="2">38.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/plusle.png" alt="Plusle"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Plusle</td>
+                  <td class="light-false" rowspan="2">Plus</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false electric status-move" colspan="2">Thunder Wave</td>
+                  <td class="type-false electric" colspan="2">Discharge</td>
+                  <td class="type-false bug" colspan="2">Signal Beam</td>
+                  <td class="light-false" rowspan="2">48.6%</td>
+                  <td class="light-false" rowspan="2">43.5%</td>
+                  <td class="light-false" rowspan="2">35.9%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/minun.png" alt="Minun"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Minun</td>
+                  <td class="light-true" rowspan="2">Minus</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true electric status-move" colspan="2">Thunder Wave</td>
+                  <td class="type-true electric" colspan="2">Discharge</td>
+                  <td class="type-true bug" colspan="2">Signal Beam</td>
+                  <td class="light-true" rowspan="2">51.4%</td>
+                  <td class="light-true" rowspan="2">46.0%</td>
+                  <td class="light-true" rowspan="2">38.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/roselia-f.png" alt="Roselia"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Roselia</td>
+                  <td class="light-false" rowspan="2">Leaf Guard</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false normal status-move" colspan="2">Growth</td>
+                  <td class="type-false grass status-move" colspan="2">Sleep Powder</td>
+                  <td class="type-false normal" colspan="2">Swift</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">63.2%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/gulpin-f.png" alt="Gulpin"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Gulpin</td>
+                  <td class="light-true" rowspan="2">Gluttony</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-true poison status-move" colspan="2">Poison Gas</td>
+                  <td class="type-true poison status-move" colspan="2">Acid Armor</td>
+                  <td class="type-true grass" colspan="2">Giga Drain</td>
+                  <td class="light-true" rowspan="2">54.9%</td>
+                  <td class="light-true" rowspan="2">49.2%</td>
+                  <td class="light-true" rowspan="2">40.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/zangoose.png" alt="Zangoose"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Zangoose</td>
+                  <td class="light-false" rowspan="2">Toxic Boost</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">7,500</td>
+                  <td class="light-false" rowspan="2">Pokémon Seek</td>
+                  <td class="type-false normal" colspan="2">Quick Attack</td>
+                  <td class="type-false normal" colspan="2">Double Hit</td>
+                  <td class="type-false fighting" colspan="2">Low Kick</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">45.5%</td>
+                  <td class="light-false" rowspan="2">37.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/seviper.png" alt="Seviper"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Seviper</td>
+                  <td class="light-true" rowspan="2">Infiltrator</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">85%&nbsp;♂ / 15%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">7,500</td>
+                  <td class="light-true" rowspan="2">Pokémon Seek</td>
+                  <td class="type-true dark" colspan="2">Bite</td>
+                  <td class="type-true normal" colspan="2">Body Slam</td>
+                  <td class="type-true water" colspan="2">Aqua Tail</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">44.0%</td>
+                  <td class="light-true" rowspan="2">36.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/water.png" alt="Water"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/kecleon.png" alt="Kecleon"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Kecleon</td>
+                  <td class="light-false" rowspan="2">Color Change</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false dark" colspan="2">Faint Attack</td>
+                  <td class="type-false psychic status-move" colspan="2">Skill Swap</td>
+                  <td class="type-false normal status-move" colspan="2">Reflect Type</td>
+                  <td class="light-false" rowspan="2">54.2%</td>
+                  <td class="light-false" rowspan="2">48.5%</td>
+                  <td class="light-false" rowspan="2">40.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/kricketot-f.png" alt="Kricketot"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Kricketot</td>
+                  <td class="light-true" rowspan="2">Run Away</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Pokémon Seek</td>
+                  <td class="type-true bug" colspan="2">Struggle Bug</td>
+                  <td class="type-true normal" colspan="2">Endeavor</td>
+                  <td class="type-true normal" colspan="2">Uproar</td>
+                  <td class="light-true" rowspan="2">39.0%</td>
+                  <td class="light-true" rowspan="2">34.9%</td>
+                  <td class="light-true" rowspan="2">28.8%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/combee-f.png" alt="Combee"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Combee</td>
+                  <td class="light-false" rowspan="2">Hustle</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Pokémon Seek</td>
+                  <td class="type-false flying" colspan="2">Gust</td>
+                  <td class="type-false flying status-move" colspan="2">Tailwind</td>
+                  <td class="type-false flying" colspan="2">Air Cutter</td>
+                  <td class="light-false" rowspan="2">37.1%</td>
+                  <td class="light-false" rowspan="2">33.2%</td>
+                  <td class="light-false" rowspan="2">27.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/flying.png" alt="Flying"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/flying.png" alt="Flying"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/flying.png" alt="Flying"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/cherubi.png" alt="Cherubi"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Cherubi</td>
+                  <td class="light-true" rowspan="2">Chlorophyll</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">80%&nbsp;♂ / 20%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-true grass status-move" colspan="2">Leech Seed</td>
+                  <td class="type-true psychic status-move" colspan="2">Heal Pulse</td>
+                  <td class="type-true grass" colspan="2">Bullet Seed</td>
+                  <td class="light-true" rowspan="2">47.5%</td>
+                  <td class="light-true" rowspan="2">42.5%</td>
+                  <td class="light-true" rowspan="2">35.1%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/carnivine.png" alt="Carnivine"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Carnivine</td>
+                  <td class="light-false" rowspan="2">Levitate</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-false dark" colspan="2">Bite</td>
+                  <td class="type-false bug status-move" colspan="2">Rage Powder</td>
+                  <td class="type-false poison status-move" colspan="2">Gastro Acid</td>
+                  <td class="light-false" rowspan="2">52.5%</td>
+                  <td class="light-false" rowspan="2">47.0%</td>
+                  <td class="light-false" rowspan="2">38.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+      <div class="game-container b2w2" style="display:none;">
+         <h3><u>Unlocking Dream Park</u></h3>
+         <p class="b2w2 only">In Black 2 and White 2, Dream Park is available by default. The area was added to the Dream World on 20 Nov 2012.</p>
+         <h3><u>Odds of Visiting</u></h3>
+         <p class="b2w2 only">When visiting the Island of Dreams, the area that is chosen is selected at random from the ones the player has unlocked, and the odds of each area being selected depend on the type(s) of the Pokémon that is tucked in. The best type for Dream Park is <strong>Normal</strong>. For a Pokémon with two types, the odds are the average of its types' odds once every area is unlocked. The table below gives the approximate odds of visiting the Dream Park, with the favored type <strong>bolded</strong>, based on the player's tucked-in Pokémon and progress in unlocking all areas. <strong>Note that these odds are estimates based on information from the Dream World Reawakened repo; specifically, the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/api/pdw_dreamland.py">api/pdw_dreamland.py file</a>.</strong></p>
+         <table>
+            <caption>Odds of Visiting Dream Park by Tucked-In Type</caption>
+            <thead>
+               <tr class="light-true">
+                  <th>Type</th>
+                  <th>Starting Areas Only</th>
+                  <th>1,500+ Points and 4+ Badges</th>
+                  <th>3,000+ Points and 8 Badges (All Areas)</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td class="type-false normal">Normal</td>
+                  <td><strong>75.0%</strong></td>
+                  <td><strong>60.0%</strong></td>
+                  <td><strong>50.0%</strong></td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true fighting">Fighting</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false flying">Flying</td>
+                  <td>33.3%</td>
+                  <td>5.6%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true poison">Poison</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false ground">Ground</td>
+                  <td>12.8%</td>
+                  <td>10.2%</td>
+                  <td>6.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true rock">Rock</td>
+                  <td>12.8%</td>
+                  <td>10.2%</td>
+                  <td>6.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false bug">Bug</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true ghost">Ghost</td>
+                  <td>33.3%</td>
+                  <td>5.6%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false steel">Steel</td>
+                  <td>10.0%</td>
+                  <td>8.3%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true fire">Fire</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false water">Water</td>
+                  <td>6.3%</td>
+                  <td>5.6%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true grass">Grass</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false electric">Electric</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true psychic">Psychic</td>
+                  <td>33.3%</td>
+                  <td>10.0%</td>
+                  <td>8.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false ice">Ice</td>
+                  <td>6.3%</td>
+                  <td>5.6%</td>
+                  <td>5.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td class="type-true dragon">Dragon</td>
+                  <td>33.3%</td>
+                  <td>20.0%</td>
+                  <td>14.3%</td>
+               </tr>
+               <tr class="light-false">
+                  <td class="type-false dark">Dark</td>
+                  <td>33.3%</td>
+                  <td>10.0%</td>
+                  <td>8.3%</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Spots</u></h3>
+         <p class="b2w2 only">Every visit has up to 17 spots that can contain Pokémon or items, chosen at random from the ones that the player has enough Dream Points for. Each spot has either one Pokémon or one item. New spots are unlocked at three levels: 1) when the area is unlocked; 2) at 5,000 points; and 3) at 10,000 points. Once more than 17 are unlocked, not all of them can appear in the same visit.</p>
+         <table>
+            <caption>Spots in Dream Park</caption>
+            <thead>
+               <tr class="light-true">
+                  <th>Dream Points</th>
+                  <th>Pokémon Spots</th>
+                  <th>Item Spots</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td>0+</td>
+                  <td>11</td>
+                  <td>6</td>
+               </tr>
+               <tr class="light-true">
+                  <td>5,000+</td>
+                  <td>14</td>
+                  <td>8</td>
+               </tr>
+               <tr class="light-false">
+                  <td>10,000+</td>
+                  <td>17</td>
+                  <td>9</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Items</u></h3>
+         <p class="b2w2 only">The odds below are the chance that an item appears in at least one spot during a visit. They are calculated from the number of spots that are unlocked, the 17 spots chosen for each visit (from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/api/pdw_dreamland.py">api/pdw_dreamland.py file</a>), and how common the item is in each of its spots (from the <a href="https://github.com/minibug1021/dreamworld-reawakened/blob/main/json_data/dream_islands.json">json_data/dream_islands.json file</a>). <strong>Note that these odds are estimates: how common each item is comes from data recorded while the official Dream World was open, not from official rates.</strong></p>
+         <table>
+            <caption>Dream Park Items</caption>
+            <thead>
+               <tr class="light-true">
+                  <th rowspan="2">Item</th>
+                  <th rowspan="2">Points Required</th>
+                  <th colspan="3">Odds of Appearing in a Visit</th>
+               </tr>
+               <tr class="light-true">
+                  <th>0+ Points</th>
+                  <th>5,000+ Points</th>
+                  <th>10,000+ Points</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr class="light-false">
+                  <td>Rabuta Berry</td>
+                  <td>0</td>
+                  <td>67.7%</td>
+                  <td>65.9%</td>
+                  <td>62.9%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Nomel Berry</td>
+                  <td>0</td>
+                  <td>65.9%</td>
+                  <td>65.1%</td>
+                  <td>62.1%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Pamtre Berry</td>
+                  <td>0</td>
+                  <td>66.4%</td>
+                  <td>64.5%</td>
+                  <td>61.8%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Spelon Berry</td>
+                  <td>0</td>
+                  <td>66.2%</td>
+                  <td>65.1%</td>
+                  <td>61.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Pass Orb</td>
+                  <td>0</td>
+                  <td>40.8%</td>
+                  <td>58.4%</td>
+                  <td>60.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Pretty Wing</td>
+                  <td>0</td>
+                  <td>44.7%</td>
+                  <td>36.5%</td>
+                  <td>31.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Super Repel</td>
+                  <td>0</td>
+                  <td>21.0%</td>
+                  <td>16.4%</td>
+                  <td>14.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Repel</td>
+                  <td>0</td>
+                  <td>20.4%</td>
+                  <td>16.0%</td>
+                  <td>13.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Swift Wing</td>
+                  <td>0</td>
+                  <td>20.4%</td>
+                  <td>15.7%</td>
+                  <td>13.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Health Wing</td>
+                  <td>0</td>
+                  <td>19.7%</td>
+                  <td>15.2%</td>
+                  <td>12.9%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Genius Wing</td>
+                  <td>0</td>
+                  <td>19.0%</td>
+                  <td>14.7%</td>
+                  <td>12.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Muscle Wing</td>
+                  <td>0</td>
+                  <td>18.0%</td>
+                  <td>13.9%</td>
+                  <td>11.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Resist Wing</td>
+                  <td>0</td>
+                  <td>16.6%</td>
+                  <td>12.8%</td>
+                  <td>10.8%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Clever Wing</td>
+                  <td>0</td>
+                  <td>15.9%</td>
+                  <td>12.3%</td>
+                  <td>10.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Max Repel</td>
+                  <td>0</td>
+                  <td>10.3%</td>
+                  <td>8.0%</td>
+                  <td>6.8%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Rare Candy</td>
+                  <td>5,000</td>
+                  <td>0%</td>
+                  <td>6.6%</td>
+                  <td>5.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Honey</td>
+                  <td>5,000</td>
+                  <td>0%</td>
+                  <td>5.2%</td>
+                  <td>4.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Air Balloon</td>
+                  <td>5,000</td>
+                  <td>0%</td>
+                  <td>4.6%</td>
+                  <td>3.9%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Shed Shell</td>
+                  <td>5,000</td>
+                  <td>0%</td>
+                  <td>2.8%</td>
+                  <td>2.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Leftovers</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>3.7%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>Lucky Egg</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>2.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>Lucky Punch</td>
+                  <td>10,000</td>
+                  <td>0%</td>
+                  <td>0%</td>
+                  <td>2.6%</td>
+               </tr>
+            </tbody>
+         </table>
+         <h3><u>Pokémon</u></h3>
+         <p class="b2w2 only">The odds of each Pokémon appearing are calculated in the same way as the items above, and are also estimates. <strong>The gender odds are separate estimates</strong>, based on how many of each gender were recorded in the same captures, and are rounded to the nearest 5%. For how each Pokémon's special move is chosen, see the <a href="dream-world-pokemon.html#special-moves">Dream World Pokémon</a> page.</p>
+         <table>
+            <caption>Dream Park Pokémon</caption>
+            <thead>
+               <tr class="light-true">
+                  <th colspan="2" rowspan="2">Pokémon</th>
+                  <th rowspan="2">Ability</th>
+                  <th rowspan="2">Level</th>
+                  <th rowspan="2">Gender Odds</th>
+                  <th rowspan="2">Points Required</th>
+                  <th rowspan="2">Associated Minigame</th>
+                  <th colspan="6" rowspan="2">Special Moves</th>
+                  <th colspan="3">Odds of Appearing in a Visit</th>
+               </tr>
+               <tr class="light-true">
+                  <th>0+ Points</th>
+                  <th>5,000+ Points</th>
+                  <th>10,000+ Points</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/ekans.png" alt="Ekans"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Ekans</td>
+                  <td class="light-false" rowspan="2">Unnerve</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">5,000</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false poison" colspan="2">Poison Sting</td>
+                  <td class="type-false dark" colspan="2">Beat Up</td>
+                  <td class="type-false dark" colspan="2">Dark Pulse</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">40.0%</td>
+                  <td class="light-false" rowspan="2">33.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/paras.png" alt="Paras"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Paras</td>
+                  <td class="light-true" rowspan="2">Damp</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-true grass status-move" colspan="2">Stun Spore</td>
+                  <td class="type-true poison" colspan="2">Cross Poison</td>
+                  <td class="type-true grass status-move" colspan="2">Synthesis</td>
+                  <td class="light-true" rowspan="2">51.4%</td>
+                  <td class="light-true" rowspan="2">39.8%</td>
+                  <td class="light-true" rowspan="2">33.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/chansey.png" alt="Chansey"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Chansey</td>
+                  <td class="light-false" rowspan="2">Healer</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">100%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Collect Gems</td>
+                  <td class="type-false normal status-move" colspan="2">Growl</td>
+                  <td class="type-false fighting" colspan="2">Counter</td>
+                  <td class="type-false normal status-move" colspan="2">Helping Hand</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">14.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/pinsir.png" alt="Pinsir"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Pinsir</td>
+                  <td class="light-true" rowspan="2">Moxie</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Open the Treasure Box</td>
+                  <td class="type-true normal" colspan="2">ViceGrip</td>
+                  <td class="type-true fighting" colspan="2">Close Combat</td>
+                  <td class="type-true normal status-move" colspan="2">Me First</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">33.9%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/eevee-f.png" alt="Eevee"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Eevee</td>
+                  <td class="light-false" rowspan="2">Anticipation</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">10,000</td>
+                  <td class="light-false" rowspan="2">Open the Treasure Box</td>
+                  <td class="type-false ground status-move" colspan="2">Sand-Attack</td>
+                  <td class="type-false normal status-move" colspan="2">Charm</td>
+                  <td class="type-false normal" colspan="2">Swift</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">31.5%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/ground.png" alt="Ground"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-1/snorlax.png" alt="Snorlax"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Snorlax</td>
+                  <td class="light-true" rowspan="2">Gluttony</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">55%&nbsp;♂ / 45%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Blow Out Candles</td>
+                  <td class="type-true psychic status-move" colspan="2">Amnesia</td>
+                  <td class="type-true fire" colspan="2">Fire Punch</td>
+                  <td class="type-true normal status-move" colspan="2">Recycle</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">33.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fire.png" alt="Fire"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/togepi.png" alt="Togepi"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Togepi</td>
+                  <td class="light-false" rowspan="2">Super Luck</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">5,000</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false normal status-move" colspan="2">Metronome</td>
+                  <td class="type-false normal status-move" colspan="2">Lucky Chant</td>
+                  <td class="type-false normal" colspan="2">Uproar</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">37.3%</td>
+                  <td class="light-false" rowspan="2">31.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/aipom-f.png" alt="Aipom"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Aipom</td>
+                  <td class="light-true" rowspan="2">Skill Link</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">55%&nbsp;♂ / 45%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">5,000</td>
+                  <td class="light-true" rowspan="2">Frozen Treat Sweep</td>
+                  <td class="type-true normal" colspan="2">Scratch</td>
+                  <td class="type-true normal" colspan="2">Fake Out</td>
+                  <td class="type-true fire" colspan="2">Fire Punch</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">37.5%</td>
+                  <td class="light-true" rowspan="2">31.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fire.png" alt="Fire"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/pineco.png" alt="Pineco"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Pineco</td>
+                  <td class="light-false" rowspan="2">Overcoat</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Blow Out Candles</td>
+                  <td class="type-false normal" colspan="2">Selfdestruct</td>
+                  <td class="type-false poison status-move" colspan="2">Toxic Spikes</td>
+                  <td class="type-false psychic status-move" colspan="2">Gravity</td>
+                  <td class="light-false" rowspan="2">49.5%</td>
+                  <td class="light-false" rowspan="2">38.2%</td>
+                  <td class="light-false" rowspan="2">32.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-2/heracross-f.png" alt="Heracross"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Heracross</td>
+                  <td class="light-true" rowspan="2">Moxie</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Blow Out Candles</td>
+                  <td class="type-true normal" colspan="2">Horn Attack</td>
+                  <td class="type-true normal" colspan="2">Flail</td>
+                  <td class="type-true fighting" colspan="2">Focus Punch</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">32.3%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/wurmple.png" alt="Wurmple"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Wurmple</td>
+                  <td class="light-false" rowspan="2">Run Away</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">65%&nbsp;♂ / 35%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Sky Race</td>
+                  <td class="type-false poison" colspan="2">Poison Sting</td>
+                  <td class="type-false bug" colspan="2">Bug Bite</td>
+                  <td class="type-false normal" colspan="2">Snore</td>
+                  <td class="light-false" rowspan="2">77.0%</td>
+                  <td class="light-false" rowspan="2">59.5%</td>
+                  <td class="light-false" rowspan="2">50.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/seedot.png" alt="Seedot"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Seedot</td>
+                  <td class="light-true" rowspan="2">Pickpocket</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Pokémon Seek</td>
+                  <td class="type-true normal status-move" colspan="2">Growth</td>
+                  <td class="type-true grass" colspan="2">Bullet Seed</td>
+                  <td class="type-true dark" colspan="2">Foul Play</td>
+                  <td class="light-true" rowspan="2">48.5%</td>
+                  <td class="light-true" rowspan="2">37.5%</td>
+                  <td class="light-true" rowspan="2">31.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/shroomish.png" alt="Shroomish"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Shroomish</td>
+                  <td class="light-false" rowspan="2">Quick Feet</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">5,000</td>
+                  <td class="light-false" rowspan="2">Frozen Treat Sweep</td>
+                  <td class="type-false grass status-move" colspan="2">Stun Spore</td>
+                  <td class="type-false grass" colspan="2">Bullet Seed</td>
+                  <td class="type-false fighting" colspan="2">Focus Punch</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">39.8%</td>
+                  <td class="light-false" rowspan="2">33.6%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/slakoth.png" alt="Slakoth"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Slakoth</td>
+                  <td class="light-true" rowspan="2">Truant</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Sky Race (♀)<br>Collect Gems (♂)</td>
+                  <td class="type-true normal status-move" colspan="2">Yawn</td>
+                  <td class="type-true dark" colspan="2">Night Slash</td>
+                  <td class="type-true dark" colspan="2">Sucker Punch</td>
+                  <td class="light-true" rowspan="2">50.8%</td>
+                  <td class="light-true" rowspan="2">40.8%</td>
+                  <td class="light-true" rowspan="2">35.1%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/nincada.png" alt="Nincada"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Nincada</td>
+                  <td class="light-false" rowspan="2">Run Away</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">55%&nbsp;♂ / 45%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Blow Out Candles</td>
+                  <td class="type-false bug" colspan="2">Leech Life</td>
+                  <td class="type-false normal status-move" colspan="2">Endure</td>
+                  <td class="type-false dark" colspan="2">Night Slash</td>
+                  <td class="light-false" rowspan="2">50.5%</td>
+                  <td class="light-false" rowspan="2">39.0%</td>
+                  <td class="light-false" rowspan="2">33.0%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/plusle.png" alt="Plusle"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Plusle</td>
+                  <td class="light-true" rowspan="2">Plus</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Frozen Treat Sweep</td>
+                  <td class="type-true electric status-move" colspan="2">Thunder Wave</td>
+                  <td class="type-true electric" colspan="2">Discharge</td>
+                  <td class="type-true bug" colspan="2">Signal Beam</td>
+                  <td class="light-true" rowspan="2">50.4%</td>
+                  <td class="light-true" rowspan="2">39.0%</td>
+                  <td class="light-true" rowspan="2">33.0%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/minun.png" alt="Minun"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Minun</td>
+                  <td class="light-false" rowspan="2">Minus</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Frozen Treat Sweep</td>
+                  <td class="type-false electric status-move" colspan="2">Thunder Wave</td>
+                  <td class="type-false electric" colspan="2">Discharge</td>
+                  <td class="type-false bug" colspan="2">Signal Beam</td>
+                  <td class="light-false" rowspan="2">49.6%</td>
+                  <td class="light-false" rowspan="2">38.3%</td>
+                  <td class="light-false" rowspan="2">32.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/roselia-f.png" alt="Roselia"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Roselia</td>
+                  <td class="light-true" rowspan="2">Leaf Guard</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">65%&nbsp;♂ / 35%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">10,000</td>
+                  <td class="light-true" rowspan="2">Collect Gems</td>
+                  <td class="type-true normal status-move" colspan="2">Growth</td>
+                  <td class="type-true grass status-move" colspan="2">Sleep Powder</td>
+                  <td class="type-true normal" colspan="2">Swift</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">0%</td>
+                  <td class="light-true" rowspan="2">50.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/gulpin-f.png" alt="Gulpin"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Gulpin</td>
+                  <td class="light-false" rowspan="2">Gluttony</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Pokémon Seek</td>
+                  <td class="type-false poison status-move" colspan="2">Poison Gas</td>
+                  <td class="type-false poison status-move" colspan="2">Acid Armor</td>
+                  <td class="type-false grass" colspan="2">Giga Drain</td>
+                  <td class="light-false" rowspan="2">51.5%</td>
+                  <td class="light-false" rowspan="2">39.8%</td>
+                  <td class="light-false" rowspan="2">33.7%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-3/kecleon.png" alt="Kecleon"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Kecleon</td>
+                  <td class="light-true" rowspan="2">Color Change</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Ice Cream Scoop</td>
+                  <td class="type-true dark" colspan="2">Faint Attack</td>
+                  <td class="type-true psychic status-move" colspan="2">Skill Swap</td>
+                  <td class="type-true normal status-move" colspan="2">Reflect Type</td>
+                  <td class="light-true" rowspan="2">48.6%</td>
+                  <td class="light-true" rowspan="2">37.5%</td>
+                  <td class="light-true" rowspan="2">31.7%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/kricketot-f.png" alt="Kricketot"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Kricketot</td>
+                  <td class="light-false" rowspan="2">Run Away</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">65%&nbsp;♂ / 35%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Collect Gems</td>
+                  <td class="type-false bug" colspan="2">Struggle Bug</td>
+                  <td class="type-false normal" colspan="2">Endeavor</td>
+                  <td class="type-false normal" colspan="2">Uproar</td>
+                  <td class="light-false" rowspan="2">63.9%</td>
+                  <td class="light-false" rowspan="2">49.4%</td>
+                  <td class="light-false" rowspan="2">41.8%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/special.png" alt="Special"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/cherubi.png" alt="Cherubi"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Cherubi</td>
+                  <td class="light-true" rowspan="2">Chlorophyll</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-true grass status-move" colspan="2">Leech Seed</td>
+                  <td class="type-true psychic status-move" colspan="2">Heal Pulse</td>
+                  <td class="type-true grass" colspan="2">Bullet Seed</td>
+                  <td class="light-true" rowspan="2">49.9%</td>
+                  <td class="light-true" rowspan="2">38.6%</td>
+                  <td class="light-true" rowspan="2">32.6%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/psychic.png" alt="Psychic"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/grass.png" alt="Grass"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-4/carnivine.png" alt="Carnivine"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Carnivine</td>
+                  <td class="light-false" rowspan="2">Levitate</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">60%&nbsp;♂ / 40%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Wailord's Water Spout</td>
+                  <td class="type-false dark" colspan="2">Bite</td>
+                  <td class="type-false bug status-move" colspan="2">Rage Powder</td>
+                  <td class="type-false poison status-move" colspan="2">Gastro Acid</td>
+                  <td class="light-false" rowspan="2">50.1%</td>
+                  <td class="light-false" rowspan="2">38.7%</td>
+                  <td class="light-false" rowspan="2">32.7%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dark.png" alt="Dark"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/bug.png" alt="Bug"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/poison.png" alt="Poison"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-5/audino.png" alt="Audino"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Audino</td>
+                  <td class="light-true" rowspan="2">Klutz</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Pokémon Bistro</td>
+                  <td class="type-true normal status-move" colspan="2">Helping Hand</td>
+                  <td class="type-true normal status-move" colspan="2">Encore</td>
+                  <td class="type-true normal status-move" colspan="2">Yawn</td>
+                  <td class="light-true" rowspan="2">100.0%</td>
+                  <td class="light-true" rowspan="2">77.3%</td>
+                  <td class="light-true" rowspan="2">65.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/status.png" alt="Status"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-5/gurdurr.png" alt="Gurdurr"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Gurdurr</td>
+                  <td class="light-false" rowspan="2">Iron Fist</td>
+                  <td class="light-false" rowspan="2">25</td>
+                  <td class="light-false" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-false" rowspan="2">5,000</td>
+                  <td class="light-false" rowspan="2">Pokémon Bistro</td>
+                  <td class="type-false fighting" colspan="2">Low Kick</td>
+                  <td class="type-false fighting" colspan="2">Mach Punch</td>
+                  <td class="type-false fighting" colspan="2">Drain Punch</td>
+                  <td class="light-false" rowspan="2">0%</td>
+                  <td class="light-false" rowspan="2">77.3%</td>
+                  <td class="light-false" rowspan="2">65.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-5/throh.png" alt="Throh"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Throh</td>
+                  <td class="light-true" rowspan="2">Mold Breaker</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">100%&nbsp;♂</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Open the Treasure Box</td>
+                  <td class="type-true normal" colspan="2">Bind</td>
+                  <td class="type-true ice" colspan="2">Ice Punch</td>
+                  <td class="type-true fighting" colspan="2">Superpower</td>
+                  <td class="light-true" rowspan="2">100.0%</td>
+                  <td class="light-true" rowspan="2">77.3%</td>
+                  <td class="light-true" rowspan="2">65.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/ice.png" alt="Ice"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-false" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-5/sawk.png" alt="Sawk"></div>
+                  </td>
+                  <td class="light-false" rowspan="2">Sawk</td>
+                  <td class="light-false" rowspan="2">Mold Breaker</td>
+                  <td class="light-false" rowspan="2">10</td>
+                  <td class="light-false" rowspan="2">100%&nbsp;♂</td>
+                  <td class="light-false" rowspan="2">0</td>
+                  <td class="light-false" rowspan="2">Lake Skip</td>
+                  <td class="type-false fighting" colspan="2">Rock Smash</td>
+                  <td class="type-false electric" colspan="2">ThunderPunch</td>
+                  <td class="type-false dragon" colspan="2">Dual Chop</td>
+                  <td class="light-false" rowspan="2">100.0%</td>
+                  <td class="light-false" rowspan="2">77.3%</td>
+                  <td class="light-false" rowspan="2">65.4%</td>
+               </tr>
+               <tr class="light-false">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/electric.png" alt="Electric"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/dragon.png" alt="Dragon"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="light-true" rowspan="2">
+                     <div class="flex-img"><img src="../../Resources/images/home-renders/gen-5/scraggy.png" alt="Scraggy"></div>
+                  </td>
+                  <td class="light-true" rowspan="2">Scraggy</td>
+                  <td class="light-true" rowspan="2">Intimidate</td>
+                  <td class="light-true" rowspan="2">10</td>
+                  <td class="light-true" rowspan="2">75%&nbsp;♂ / 25%&nbsp;♀</td>
+                  <td class="light-true" rowspan="2">0</td>
+                  <td class="light-true" rowspan="2">Lake Skip</td>
+                  <td class="type-true fighting" colspan="2">Low Kick</td>
+                  <td class="type-true normal" colspan="2">Fake Out</td>
+                  <td class="type-true fighting" colspan="2">Drain Punch</td>
+                  <td class="light-true" rowspan="2">100.0%</td>
+                  <td class="light-true" rowspan="2">77.3%</td>
+                  <td class="light-true" rowspan="2">65.4%</td>
+               </tr>
+               <tr class="light-true">
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/normal.png" alt="Normal"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/fighting.png" alt="Fighting"></div>
+                  </td>
+                  <td>
+                     <div class="flex-img"><img src="../../Resources/images/icons/types/physical.png" alt="Physical"></div>
+                  </td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+   </body>
+</html>
